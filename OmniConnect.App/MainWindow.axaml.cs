@@ -22,7 +22,6 @@ using System.IO.Ports;
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.Rfcomm;
 using Windows.Networking.Sockets;
-using System.IO;
 #endif
 
 namespace OmniConnect.App
@@ -320,7 +319,7 @@ namespace OmniConnect.App
         {
             try
             {
-                string deviceAddress = txtDeviceAddress.Text.Trim();
+                string deviceAddress = txtDeviceAddress?.Text?.Trim() ?? "";
                 if (string.IsNullOrEmpty(deviceAddress))
                 {
                     Log("⚠ Please enter a Bluetooth device address.");
@@ -530,7 +529,7 @@ namespace OmniConnect.App
                     if (bytesRead > 0)
                     {
                         string receivedData = new string(buffer, 0, bytesRead);
-                        Dispatcher.UIThread.InvokeAsync(() =>
+                        await Dispatcher.UIThread.InvokeAsync(() =>
                         {
                             Log($"📥 Received:\n{receivedData.Trim()}");
                             HandleIncomingMessage(receivedData);
@@ -539,16 +538,16 @@ namespace OmniConnect.App
                     else
                     {
                         Log("ℹ Remote device closed connection.");
-                        Dispatcher.UIThread.InvokeAsync(DisconnectFromDevice);
+                        await Dispatcher.UIThread.InvokeAsync(DisconnectFromDevice);
                         break;
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 if (isConnected)
                 {
-                    Dispatcher.UIThread.InvokeAsync(() => 
+                    await Dispatcher.UIThread.InvokeAsync(() => 
                     {
                         Log("❌ Connection lost or error receiving data.");
                         DisconnectFromDevice();
