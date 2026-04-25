@@ -1,0 +1,614 @@
+<Window x:Class="OmniConnect.App.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="850"
+        Title="OmniConnect Terminal"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Width="1280" Height="850"
+        Background="#0B0C10"
+        FontFamily="Inter, Segoe UI"
+        Foreground="#C5C6C7"
+        ExtendClientAreaToDecorationsHint="True" 
+        ExtendClientAreaTitleBarHeightHint="40">
+
+    <Window.Resources>
+        <!-- Premium Colors -->
+        <SolidColorBrush x:Key="BgDark" Color="#0B0C10"/>
+        <SolidColorBrush x:Key="BgCard" Color="#12161E"/>
+        <SolidColorBrush x:Key="BgHeader" Color="#0B0C10"/>
+        
+        <LinearGradientBrush x:Key="AccentPrimary" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#00F2FE" Offset="0.0" />
+            <GradientStop Color="#4FACFE" Offset="1.0" />
+        </LinearGradientBrush>
+        
+        <SolidColorBrush x:Key="AccentSolid" Color="#4FACFE"/>
+        <SolidColorBrush x:Key="StateDisconnected" Color="#FF3B3F"/>
+        <SolidColorBrush x:Key="StateConnected" Color="#4FACFE"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#8B929A"/>
+    </Window.Resources>
+
+    <Window.Styles>
+        <!-- Nav Button Style -->
+        <Style Selector="RadioButton.NavButtonStyle">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Margin" Value="15,4"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Name="border" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Content="{TemplateBinding Content}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.NavButtonStyle:checked /template/ Border#border">
+            <Setter Property="Background" Value="#1A4FACFE"/>
+        </Style>
+        <Style Selector="RadioButton.NavButtonStyle:checked">
+            <Setter Property="Foreground" Value="{StaticResource AccentSolid}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="RadioButton.NavButtonStyle:pointerover /template/ Border#border">
+            <Setter Property="Background" Value="#11FFFFFF"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#0F121A"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#1F2833"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentSolid}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentSolid}"/>
+        </Style>
+        
+        <!-- Button Styles -->
+        <Style Selector="RadioButton.ToggleMode">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="0,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.2"/>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Name="border" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.ToggleMode:checked /template/ Border#border">
+            <Setter Property="Background" Value="#1F2833"/>
+        </Style>
+        <Style Selector="RadioButton.ToggleMode:checked">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        </Style>
+
+        <Style Selector="Button.Primary">
+            <Setter Property="Background" Value="{StaticResource AccentPrimary}"/>
+            <Setter Property="Foreground" Value="#0B0C10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.Primary:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.02)"/>
+        </Style>
+        <Style Selector="Button.Primary:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+        
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="#0F121A"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#1F2833"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="DataGridCell">
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/> <!-- Left Nav -->
+            <ColumnDefinition Width="*"/>   <!-- Content -->
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT NAVIGATION -->
+        <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderThickness="0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,30,0,0">
+                    <TextBlock Text="OmniConnect" FontSize="22" FontWeight="Black" Foreground="{StaticResource TextPrimary}" Margin="25,0,0,5"/>
+                    <TextBlock Text="TERMINAL SUITE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentSolid}" Margin="25,0,0,20" LetterSpacing="2"/>
+                    
+                    <!-- MODE SWITCHER -->
+                    <Border Margin="20,0,20,20" Background="#0A0D14" CornerRadius="8" Padding="4" BorderBrush="#1F2833" BorderThickness="1">
+                        <Grid ColumnDefinitions="*,*">
+                            <RadioButton x:Name="radModeBluetooth" Grid.Column="0" Content="Bluetooth" IsChecked="True" Classes="ToggleMode" Click="ModeSwitch_Click"/>
+                            <RadioButton x:Name="radModeUsb" Grid.Column="1" Content="USB Serial" Classes="ToggleMode" Click="ModeSwitch_Click"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- BLUETOOTH NAV -->
+                    <StackPanel x:Name="pnlNavBluetooth">
+                        <TextBlock Text="TRANSACTIONS" FontSize="11" Foreground="#555" Margin="25,10" FontWeight="Bold" LetterSpacing="1"/>
+
+                        <RadioButton x:Name="navMoneyAdd" Content="Money Add" GroupName="Nav" Classes="NavButtonStyle" IsChecked="True" Tag="020028" Click="Nav_Click"/>
+                        <RadioButton Content="Balance Sync" GroupName="Nav" Classes="NavButtonStyle" Tag="020029" Click="Nav_Click"/>
+                        <RadioButton Content="Settlement" GroupName="Nav" Classes="NavButtonStyle" Tag="020092" Click="Nav_Click"/>
+                        <RadioButton Content="Create Service" GroupName="Nav" Classes="NavButtonStyle" Tag="020083" Click="Nav_Click"/>
+                        <RadioButton Content="Pin Set" GroupName="Nav" Classes="NavButtonStyle" Tag="020071" Click="Nav_Click"/>
+                        <RadioButton Content="Online Balance Enquiry" GroupName="Nav" Classes="NavButtonStyle" Tag="012031" Click="Nav_Click"/>
+                        
+                        <TextBlock Text="OFFLINE" FontSize="11" Foreground="#555" Margin="25,20,20,10" FontWeight="Bold" LetterSpacing="1"/>
+
+                        <RadioButton Content="Offline Purchase" GroupName="Nav" Classes="NavButtonStyle" Tag="022000" Click="Nav_Click"/>
+                        <RadioButton Content="Service Read" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0003" Click="Nav_Click"/>
+                        <RadioButton Content="Status Check" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0001" Click="Nav_Click"/>
+                        <RadioButton Content="Bulk Status" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0009" Click="Nav_Click"/>
+                        <RadioButton Content="Txn Cancelled" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0007" Click="Nav_Click"/>
+                        <RadioButton Content="Update Area Offline" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0002" Click="Nav_Click"/>
+                        <RadioButton Content="Block Service" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0005" Click="Nav_Click"/>
+                        <RadioButton Content="Reconcile" GroupName="Nav" Classes="NavButtonStyle" Tag="PC0006" Click="Nav_Click"/>
+                    </StackPanel>
+
+                    <!-- USB NAV -->
+                    <StackPanel x:Name="pnlNavUsb" IsVisible="False">
+                        <TextBlock Text="USB TRANSACTIONS" FontSize="11" Foreground="#555" Margin="25,10" FontWeight="Bold" LetterSpacing="1"/>
+                        <RadioButton x:Name="navUsbAddMoney" Content="Add Money" GroupName="Nav" Classes="NavButtonStyle" Tag="addMoney" Click="NavUsb_Click"/>
+                        <RadioButton Content="Balance Sync" GroupName="Nav" Classes="NavButtonStyle" Tag="balanceSync" Click="NavUsb_Click"/>
+                        <RadioButton Content="Read Service" GroupName="Nav" Classes="NavButtonStyle" Tag="readService" Click="NavUsb_Click"/>
+                        <RadioButton Content="Create Service" GroupName="Nav" Classes="NavButtonStyle" Tag="createService" Click="NavUsb_Click"/>
+                        <RadioButton Content="Update Service" GroupName="Nav" Classes="NavButtonStyle" Tag="updateService" Click="NavUsb_Click"/>
+                        <RadioButton Content="Offline Purchase" GroupName="Nav" Classes="NavButtonStyle" Tag="offlinePurchase" Click="NavUsb_Click"/>
+                        <RadioButton Content="Purchase Update" GroupName="Nav" Classes="NavButtonStyle" Tag="offlinePurchaseUpdate" Click="NavUsb_Click"/>
+                        <RadioButton Content="Settlement" GroupName="Nav" Classes="NavButtonStyle" Tag="settlement" Click="NavUsb_Click"/>
+                        <RadioButton Content="Status Check" GroupName="Nav" Classes="NavButtonStyle" Tag="statusCheck" Click="NavUsb_Click"/>
+                        <RadioButton Content="Health Check" GroupName="Nav" Classes="NavButtonStyle" Tag="healthCheck" Click="NavUsb_Click"/>
+                        <RadioButton Content="Reconcile" GroupName="Nav" Classes="NavButtonStyle" Tag="recon" Click="NavUsb_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- RIGHT CONTENT -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Header / Action Bar -->
+                <RowDefinition Height="*"/>  <!-- Main Body -->
+            </Grid.RowDefinitions>
+
+            <!-- HEADER / ACTION BAR -->
+            <Border Grid.Row="0" Background="Transparent" Padding="40,40,40,10" Margin="0,0,0,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtCurrentCommand" Text="Money Add" FontSize="28" FontWeight="Black" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock x:Name="txtConnectionStatus" Text="• Not Connected" Foreground="{StaticResource StateDisconnected}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="20,6,0,0"/>
+                        <Button Content="View Database" Margin="30,0,0,0" Padding="15,8" Background="#151A22" Foreground="{StaticResource TextPrimary}" BorderThickness="1" BorderBrush="#2A3240" CornerRadius="8" Cursor="Hand" Click="ViewDatabase_Click"/>
+                    </StackPanel>
+
+                    <!-- BT Button on Right -->
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,0,120,0">
+                        <!-- USB Button -->
+                        <Button x:Name="btnSerial" Click="ToggleSerialPopup_Click" Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" IsVisible="False" Margin="0,0,10,0">
+                            <Grid Margin="10">
+                                <Ellipse x:Name="serialIcon" Width="42" Height="42" Fill="{StaticResource StateDisconnected}"/>
+                                <Path Data="M15,4 L9,4 L9,8 L11,10 L11,15 L7,15 L7,13 L5,13 L5,17 L7,17 L7,15 L11,15 L11,20 L13,20 L13,15 L17,15 L17,17 L19,17 L19,13 L17,13 L17,15 L13,15 L13,10 L15,8 L15,4" Fill="#0B0C10" Stretch="Uniform" Width="16" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+                        <!-- BT Button -->
+                        <Button x:Name="btnBluetooth" Click="ToggleBtPopup_Click" Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand">
+                            <Grid Margin="10">
+                                <Ellipse x:Name="btIcon" Width="42" Height="42" Fill="{StaticResource StateDisconnected}"/>
+                                <Path Data="M12,2 L12,22 M12,2 L17,7 L12,12 L7,7 L12,2 M12,22 L17,17 L12,12 L7,17 L12,22" 
+                                      Stroke="#0B0C10" StrokeThickness="2" Stretch="Uniform" Width="14" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- BLUETOOTH POPUP -->
+                    <Popup x:Name="popBluetooth" PlacementTarget="{Binding ElementName=btnBluetooth}" Placement="Bottom" IsOpen="False">
+                        <Border Background="{StaticResource BgCard}" BorderBrush="#2A3240" BorderThickness="1" CornerRadius="12" Width="320" Padding="20" Margin="0,10,15,0" BoxShadow="0 15 40 0 #40000000">
+                            <StackPanel>
+                                <TextBlock Text="Bluetooth Connection" FontWeight="Bold" FontSize="16" Margin="0,0,0,15" Foreground="{StaticResource TextPrimary}"/>
+                                
+                                <DockPanel Margin="0,0,0,10">
+                                    <Button x:Name="btnScan" Content="Scan" Width="70" Height="32" DockPanel.Dock="Right" Click="Scan_Click" Background="#151A22" Foreground="{StaticResource TextPrimary}" CornerRadius="6" BorderThickness="1" BorderBrush="#2A3240" Cursor="Hand"/>
+                                    <TextBlock Text="Paired Devices" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" FontSize="12" FontWeight="SemiBold"/>
+                                </DockPanel>
+
+                                <ListBox x:Name="lstDevices" Height="140" Background="#0F121A" BorderThickness="1" BorderBrush="#1F2833" CornerRadius="8" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,15" SelectionChanged="lstDevices_SelectionChanged" DoubleTapped="lstDevices_DoubleTapped">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Padding="8,4"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <TextBlock Text="Manual Address:" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtDeviceAddress" Text="00:00:00:00:00:00" FontFamily="Consolas" Background="#0F121A"/>
+
+                                <Button x:Name="btnConnect" Content="Connect Selected" Margin="0,20,0,0" Height="40" Classes="Primary" Click="Connect_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <Button x:Name="btnDisconnect" Content="Disconnect" Margin="0,15,0,0" Height="40" Background="{StaticResource StateDisconnected}" Foreground="White" CornerRadius="8" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="Disconnect_Click" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+
+                    <!-- SERIAL POPUP -->
+                    <Popup x:Name="popSerial" PlacementTarget="{Binding ElementName=btnSerial}" Placement="Bottom" IsOpen="False">
+                        <Border Background="{StaticResource BgCard}" BorderBrush="#2A3240" BorderThickness="1" CornerRadius="12" Width="320" Padding="20" Margin="0,10,15,0" BoxShadow="0 15 40 0 #40000000">
+                            <StackPanel>
+                                <TextBlock Text="USB Serial Connection" FontWeight="Bold" FontSize="16" Margin="0,0,0,15" Foreground="{StaticResource TextPrimary}"/>
+                                
+                                <DockPanel Margin="0,0,0,10">
+                                    <Button x:Name="btnRefreshPorts" Content="Refresh" Width="70" Height="32" DockPanel.Dock="Right" Click="RefreshPorts_Click" Background="#151A22" Foreground="{StaticResource TextPrimary}" CornerRadius="6" BorderThickness="1" BorderBrush="#2A3240" Cursor="Hand"/>
+                                    <TextBlock Text="Available Ports" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" FontSize="12" FontWeight="SemiBold"/>
+                                </DockPanel>
+
+                                <ComboBox x:Name="comboPorts" HorizontalAlignment="Stretch" Margin="0,0,0,15"/>
+
+                                <TextBlock Text="Baud Rate:" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="comboBaud" HorizontalAlignment="Stretch" Margin="0,0,0,15">
+                                    <ComboBoxItem>9600</ComboBoxItem>
+                                    <ComboBoxItem>19200</ComboBoxItem>
+                                    <ComboBoxItem>38400</ComboBoxItem>
+                                    <ComboBoxItem>57600</ComboBoxItem>
+                                    <ComboBoxItem IsSelected="True">115200</ComboBoxItem>
+                                </ComboBox>
+
+                                <Button x:Name="btnConnectSerial" Content="Connect Port" Margin="0,10,0,0" Height="40" Classes="Primary" Click="ConnectSerial_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <Button x:Name="btnDisconnectSerial" Content="Disconnect" Margin="0,10,0,0" Height="40" Background="{StaticResource StateDisconnected}" Foreground="White" CornerRadius="8" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="DisconnectSerial_Click" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </Border>
+
+            <!-- MAIN BODY -->
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/> <!-- Form -->
+                    <ColumnDefinition Width="2*"/> <!-- Logs -->
+                </Grid.ColumnDefinitions>
+
+                <!-- INPUT FORM -->
+                <ScrollViewer Grid.Column="0" Margin="0,0,30,0">
+                    <StackPanel>
+                        <Border Background="{StaticResource BgCard}" CornerRadius="16" Padding="35" BorderBrush="#1F2833" BorderThickness="1" BoxShadow="0 15 40 0 #20000000">
+                            <Grid>
+                                <!-- BT FORM -->
+                                <StackPanel x:Name="pnlFormBluetooth">
+                                <TextBlock Text="Bluetooth Parameters" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,25"/>
+
+                                <!-- Dynamic Form Fields -->
+                                <StackPanel x:Name="pnlAmount">
+                                    <TextBlock Text="Amount (Paisa)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtAmount" Text="100" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlDeviceId" IsVisible="False">
+                                    <TextBlock Text="Device ID (d4)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtDeviceId" Text="PSN10440" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlCardScheme">
+                                    <TextBlock Text="Card Scheme" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtCardScheme" Text="rupay" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlServiceId">
+                                    <TextBlock Text="Service ID (d10)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtServiceId" Text="null" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlServiceData">
+                                    <TextBlock Text="Service Data" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtServiceData" Text="null" Margin="0,0,0,15"/>
+                                </StackPanel>
+                                
+                                <StackPanel x:Name="pnlShiftId" IsVisible="False">
+                                    <TextBlock Text="Shift ID (d14)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtShiftId" Text="1502" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlEnquiryTxn" IsVisible="False">
+                                    <TextBlock Text="Enquiry Txn (d9)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtEnquiryTxn" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlCardToken">
+                                    <TextBlock Text="Card Token" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtCardToken" Text="null" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlTxnSubType">
+                                    <TextBlock Text="Txn SubType" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtTxnSubType" Text="null" Margin="0,0,0,20"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlRRN" IsVisible="False">
+                                    <TextBlock Text="RRN (d11)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtRRN" Text="null" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlFundingSource" IsVisible="False">
+                                    <TextBlock Text="Funding Source" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtFundingSource" Text="02" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlPgIdentifier" IsVisible="False">
+                                    <TextBlock Text="pgIdentifier" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtPgIdentifier" Text="Mindgate" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlReconcileData" IsVisible="False" Margin="0,0,0,15">
+                                    <TextBlock Text="Reconcile Data (d12)" Foreground="{StaticResource AccentPrimary}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="positiveCount" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtRecPositiveCount" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="positiveTotal" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtRecPositiveTotal" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="topUpPositiveCount" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtRecTopUpPositiveCount" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="topUpPositiveTotal" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtRecTopUpPositiveTotal" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+
+                                <Button x:Name="btnSendRequest" Content="GENERATE &amp; SEND REQUEST" Height="50" Classes="Primary" Margin="0,10,0,0" Click="SendRequest_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                
+                                <TextBlock Text="JSON payload will be generated automatically based on selected command." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- USB FORM -->
+                            <StackPanel x:Name="pnlFormUsb" IsVisible="False">
+                                <TextBlock Text="USB Serial Parameters" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,25"/>
+
+                                <StackPanel x:Name="pnlUsbKey">
+                                    <TextBlock Text="Key (HMAC Key)" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbKey" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbAccid" IsVisible="False">
+                                    <TextBlock Text="Accounting ID" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbAccid" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbAmount">
+                                    <TextBlock Text="Amount" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbAmount" Text="100" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbArea" IsVisible="False">
+                                    <TextBlock Text="Service Area" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbArea" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbServiceId" IsVisible="False">
+                                    <TextBlock Text="Service ID" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbServiceId" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbEnquiryTxn" IsVisible="False">
+                                    <TextBlock Text="Enquiry Txn ID" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbEnquiryTxn" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbCardTok">
+                                    <TextBlock Text="Card Token Number" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbCardTok" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbFundingSource">
+                                    <TextBlock Text="Funding Source" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbFundingSource" Text="02" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbTxnSubTypeId">
+                                    <TextBlock Text="Txn Subtype ID" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbTxnSubTypeId" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbTxnSubTypeDesc">
+                                    <TextBlock Text="Txn Subtype Desc" Foreground="#888" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="txtUsbTxnSubTypeDesc" Text="" Margin="0,0,0,15"/>
+                                </StackPanel>
+
+                                <StackPanel x:Name="pnlUsbReconcileData" IsVisible="False" Margin="0,0,0,15">
+                                    <TextBlock Text="Reconcile Data" Foreground="{StaticResource AccentPrimary}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock Text="Positive Count" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtUsbPositiveCount" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock Text="Positive Total" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtUsbPositiveTotal" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <TextBlock Text="Top-Up Positive Count" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtUsbTopUpPositiveCount" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <TextBlock Text="Top-Up Positive Total" Foreground="#888" FontSize="11" Margin="0,0,0,2"/>
+                                            <TextBox x:Name="txtUsbTopUpPositiveTotal" Text="" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+
+                                <Button x:Name="btnSendUsbRequest" Content="GENERATE &amp; SEND USB REQUEST" Height="50" Classes="Primary" Margin="0,10,0,0" Click="SendUsbRequest_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                
+                                <TextBlock Text="JSON payload generated with HMAC checksum." FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Expander Header="Advanced: JSON Payload Preview" Margin="0,20,0,0">
+                            <Grid Height="200">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBox x:Name="txtPreviewJson" Background="#111" FontFamily="Consolas" Foreground="#A6E22E" TextWrapping="Wrap" AcceptsReturn="True" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                                <Button Grid.Row="1" Content="Send Custom JSON" Margin="0,10,0,0" Background="#333" Foreground="White" Click="SendCustomJson_Click" Height="30" BorderThickness="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                            </Grid>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- LOGS -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <DockPanel LastChildFill="False" Margin="0,0,0,15">
+                        <TextBlock Text="Terminal Output" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                        <Button Content="Clear" Click="Clear_Click" Width="70" Height="32" DockPanel.Dock="Right" Background="#151A22" BorderBrush="#2A3240" BorderThickness="1" CornerRadius="6" Foreground="{StaticResource TextSecondary}" Cursor="Hand" Margin="10,0,0,0" HorizontalContentAlignment="Center"/>
+                        <Button Content="Copy" Click="Copy_Click" Width="70" Height="32" DockPanel.Dock="Right" Background="#151A22" BorderBrush="#2A3240" BorderThickness="1" CornerRadius="6" Foreground="{StaticResource TextSecondary}" Cursor="Hand" HorizontalContentAlignment="Center"/>
+                    </DockPanel>
+
+                    <!-- Mac Style Terminal -->
+                    <Border Grid.Row="1" Background="#0A0D14" CornerRadius="12" BorderBrush="#1F2833" BorderThickness="1" BoxShadow="0 20 40 0 #40000000">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="38"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Header -->
+                            <Border Grid.Row="0" Background="#151A22" CornerRadius="12,12,0,0" BorderBrush="#1F2833" BorderThickness="0,0,0,1">
+                                <StackPanel Orientation="Horizontal" Margin="15,0" VerticalAlignment="Center" Spacing="8">
+                                    <Ellipse Width="12" Height="12" Fill="#FF5F56"/>
+                                    <Ellipse Width="12" Height="12" Fill="#FFBD2E"/>
+                                    <Ellipse Width="12" Height="12" Fill="#27C93F"/>
+                                    <TextBlock Text="bash ~ omniconnect-client" Foreground="{StaticResource TextSecondary}" FontSize="12" FontWeight="SemiBold" Margin="15,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBox Grid.Row="1" x:Name="txtReceivedData" 
+                                     Background="Transparent" 
+                                     Foreground="{StaticResource AccentSolid}" 
+                                     FontFamily="Consolas, monospace" 
+                                     FontSize="13" 
+                                     BorderThickness="0" 
+                                     IsReadOnly="True" 
+                                     TextWrapping="Wrap" 
+                                     AcceptsReturn="True" 
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     Padding="20"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+        <!-- DATABASE OVERLAY -->
+        <Grid x:Name="overlayDatabase" Grid.ColumnSpan="2" Background="#C0000000" IsVisible="False" ZIndex="999">
+            <Border Background="#0F121A" BorderBrush="#1F2833" BorderThickness="1" Margin="60" CornerRadius="16" BoxShadow="0 30 60 0 #80000000">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="70"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" BorderBrush="#1F2833" BorderThickness="0,0,0,1" Background="#151A22" CornerRadius="16,16,0,0">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" Margin="30,0" VerticalAlignment="Center">
+                                <TextBlock Text="Transaction Log Database" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                <Button Content="Refresh Data" Click="RefreshDb_Click" Margin="30,0,0,0" Padding="15,8" Background="#0A0D14" Foreground="{StaticResource AccentSolid}" FontWeight="SemiBold" BorderBrush="#1F2833" BorderThickness="1" VerticalAlignment="Center" CornerRadius="8" Cursor="Hand"/>
+                            </StackPanel>
+                            <Button Content="✕" Click="CloseDatabase_Click" HorizontalAlignment="Right" Width="60" Height="70" Background="Transparent" Foreground="{StaticResource TextSecondary}" BorderThickness="0" FontSize="20" FontWeight="Bold" HorizontalContentAlignment="Center" VerticalAlignment="Center" Cursor="Hand"/>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="dgTransactions" Grid.Row="1" Margin="20" AutoGenerateColumns="False" 
+                              Background="#0F121A" RowBackground="#151A22"
+                              Foreground="{StaticResource TextPrimary}" BorderThickness="0" HeadersVisibility="Column" IsReadOnly="True" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1F2833">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Time" Binding="{Binding RequestTime}" Width="160"/>
+                            <DataGridTextColumn Header="Ref No" Binding="{Binding TxnRef}" Width="150"/>
+                            <DataGridTextColumn Header="Command" Binding="{Binding Command}" Width="140"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="160" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="Request Data" Binding="{Binding RequestJson}" Width="250"/>
+                            <DataGridTextColumn Header="Response Data" Binding="{Binding ResponseJson}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
